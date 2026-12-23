@@ -1,0 +1,6 @@
+{
+  "name": "REA Workbench",
+  "description": "Free-tier web workbench for Reverse Engineer Anything (morluto/rea v7.1.0): static JS/Electron AST analysis, binary/WASM inspection, EVM bytecode decoding, HAR trace analysis, live CVE/package intelligence, AI explanations, and MCP deployment docs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
