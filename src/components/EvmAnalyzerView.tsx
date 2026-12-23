@@ -65,11 +65,17 @@ export function EvmAnalyzerView({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ selectors: result.selectors.map((s) => s.selector) }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || `HTTP ${response.status}`);
+      const text = await response.text();
+      let data: Record<string, unknown> = {};
+      try {
+        data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+      } catch {
+        data = { error: `OpenChain proxy returned HTTP ${response.status}.` };
       }
-      const resolved = data.resolved as Record<string, string[]>;
+      if (!response.ok) {
+        throw new Error(typeof data.error === 'string' ? data.error : `HTTP ${response.status}`);
+      }
+      const resolved = (data.resolved ?? {}) as Record<string, string[]>;
       const updated: EvmAnalysisResult = {
         ...result,
         selectors: result.selectors.map((sel) => ({

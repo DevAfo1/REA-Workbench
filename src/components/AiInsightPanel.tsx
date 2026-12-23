@@ -38,11 +38,17 @@ export function AiInsightPanel({
           question: question.trim() || undefined,
         }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || `Request failed with HTTP ${response.status}`);
+      const text = await response.text();
+      let data: Record<string, unknown> = {};
+      try {
+        data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+      } catch {
+        data = { error: `Server returned unexpected response (HTTP ${response.status}).` };
       }
-      onExplanationReady(data as AiExplanation);
+      if (!response.ok) {
+        throw new Error(typeof data.error === 'string' ? data.error : `Request failed with HTTP ${response.status}`);
+      }
+      onExplanationReady(data as unknown as AiExplanation);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to generate explanation.');
     } finally {

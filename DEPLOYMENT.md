@@ -87,6 +87,17 @@ fly deploy
 ### Railway
 Connect your GitHub fork of this repo; Railway automatically detects `Dockerfile` or `package.json` (`npm run build` + `npm start`). Set `GEMINI_API_KEY` in the Variables panel.
 
+### Vercel (GitHub Import)
+The repo includes `vercel.json` and `api/index.ts` so the Vite frontend builds to `dist/` and all `/api/*` routes run as a serverless Express function automatically.
+
+1. Push this repository to GitHub.
+2. In Vercel, click **Add New → Project** and import the GitHub repo (select team `afo12` if applicable).
+3. Keep the detected defaults from `vercel.json` (`buildCommand: vite build`, `outputDirectory: dist`).
+4. Under **Settings → Environment Variables**, add:
+   - `GEMINI_API_KEY` (optional, enables server-side Gemini `gemini-helium` explanations)
+   - `GITHUB_TOKEN` (optional, raises GitHub public API quota from 60 to 5,000 req/hr)
+5. Click **Deploy**.
+
 ---
 
 ## 6. Upstream `morluto/rea` Local CLI + Free Native Engines

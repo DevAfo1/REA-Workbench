@@ -39,11 +39,17 @@ export function DependencyAuditView({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packageJson: raw }),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || `HTTP ${response.status}`);
+      const text = await response.text();
+      let data: Record<string, unknown> = {};
+      try {
+        data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+      } catch {
+        data = { error: `Audit endpoint returned HTTP ${response.status}.` };
       }
-      const audit = data as DependencyAuditResponse;
+      if (!response.ok) {
+        throw new Error(typeof data.error === 'string' ? data.error : `HTTP ${response.status}`);
+      }
+      const audit = data as unknown as DependencyAuditResponse;
       setResult(audit);
       setAiExplanation(undefined);
       const id = createEvidenceId('dependencies');

@@ -49,7 +49,7 @@ export async function loadDebugPlugin(moduleUrl) {
 
 // Sample hardcoded secret pattern to demonstrate redaction (synthetic dummy value)
 export const DEMO_TOKEN_FIXTURE = 'sk-proj_demo00000000000000000000000000';
-//# sourceMappingURL=main.bundle.js.map
+${'//' + '#'} sourceMappingURL=main.bundle.js.map
 `;
 
 export const SAMPLE_MINIFIED_JS = `import{fetch as f}from"undici";const BASE="/api/v1/sessions";export async function syncSession(id,token){localStorage.setItem("activeSessionId",id);const res=await f(BASE+"/"+id,{headers:{Authorization:"Bearer "+token}});return res.json()}export const decodePayload=(raw)=>{const fn=new Function("return ("+raw+")");return fn()};`;

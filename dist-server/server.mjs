@@ -383,7 +383,14 @@ async function startServer() {
     console.log(`REA Workbench listening on http://0.0.0.0:${PORT} (${isProd ? "production" : "development"})`);
   });
 }
-startServer().catch((err) => {
-  console.error("Failed to start REA Workbench server:", err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error("Failed to start REA Workbench server:", err);
+    process.exit(1);
+  });
+}
+var server_default = app;
+export {
+  app,
+  server_default as default
+};
